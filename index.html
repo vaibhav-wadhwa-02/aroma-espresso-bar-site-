@@ -338,4 +338,383 @@
                 <span class="text-xs font-medium text-cream/70 bg-black/30 px-2.5 py-1 rounded-full">04 / 04</span>
               </div>
 
-    
+              <div class="relative flex items-center justify-center my-auto">
+                <div class="absolute w-44 h-44 rounded-full bg-orange-400/15 blur-2xl"></div>
+                <svg class="w-40 h-40 sm:w-48 sm:h-48 float-slow drop-shadow-2xl" viewBox="0 0 200 200" fill="none">
+                  <!-- Pizza Slice -->
+                  <path d="M100 28L164 148C124 166 76 166 36 148L100 28Z" fill="#E8A949"/>
+                  <!-- Crust -->
+                  <path d="M36 148C76 166 124 166 164 148L158 164C120 180 80 180 42 164L36 148Z" fill="#B86E2E"/>
+                  <!-- Melted Cheese Layer -->
+                  <path d="M100 42L152 138C118 152 82 152 48 138L100 42Z" fill="#F8D27A"/>
+                  <!-- Toppings -->
+                  <circle cx="94" cy="96" r="8" fill="#C9412D"/>
+                  <circle cx="118" cy="116" r="7" fill="#C9412D"/>
+                  <circle cx="76" cy="126" r="7" fill="#C9412D"/>
+                  <circle cx="102" cy="132" r="5" fill="#2E7D32"/>
+                  <circle cx="106" cy="78" r="4" fill="#2E7D32"/>
+                  <circle cx="84" cy="114" r="3.5" fill="#3A271D"/>
+                  <circle cx="128" cy="130" r="3.5" fill="#3A271D"/>
+                </svg>
+              </div>
+
+              <div class="space-y-1.5 z-10">
+                <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-caramelLight">
+                  <span>Stone-Baked</span><span>•</span><span>Loaded Bites</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cream">Artisanal Pizzas &amp; Wraps</h2>
+                <p class="text-xs sm:text-sm text-cream/75">Cheesy farmhouse pizzas and fresh grilled wraps built for hangout sessions.</p>
+              </div>
+            </div>
+
+            <!-- Controls Overlay: Dots & Progress Bar -->
+            <div class="absolute bottom-4 right-5 left-5 z-20 flex items-center justify-between gap-4">
+              <div class="flex-1 h-1 bg-white/15 rounded-full overflow-hidden max-w-[140px]">
+                <div id="carouselProgress" class="h-full bg-caramel rounded-full progress-fill"></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" class="carousel-dot w-6 h-2 rounded-full bg-caramel transition-all" aria-label="Show Slide 1" data-index="0"></button>
+                <button type="button" class="carousel-dot w-2 h-2 rounded-full bg-white/35 hover:bg-white/60 transition-all" aria-label="Show Slide 2" data-index="1"></button>
+                <button type="button" class="carousel-dot w-2 h-2 rounded-full bg-white/35 hover:bg-white/60 transition-all" aria-label="Show Slide 3" data-index="2"></button>
+                <button type="button" class="carousel-dot w-2 h-2 rounded-full bg-white/35 hover:bg-white/60 transition-all" aria-label="Show Slide 4" data-index="3"></button>
+              </div>
+            </div>
+          </div>
+          <p class="text-center text-[11px] text-cream/45 mt-2.5">Auto-rotates every 3.5s • Hover or tap dots to pause &amp; browse</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS & AMENITIES BAR -->
+  <section id="vibe" class="bg-parchment border-y border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
+        <div class="flex flex-col items-center text-center p-3 rounded-2xl bg-cream/80 border border-espresso/5">
+          <span class="text-xl mb-1.5" aria-hidden="true">🚗</span>
+          <span class="text-xs font-semibold text-espresso">Free Parking</span>
+          <span class="text-[10px] text-espresso/60">Lot &amp; Street</span>
+        </div>
+        <div class="flex flex-col items-center text-center p-3 rounded-2xl bg-cream/80 border border-espresso/5">
+          <span class="text-xl mb-1.5" aria-hidden="true">🛍️</span>
+          <span class="text-xs font-semibold text-espresso">Dine-in &amp; More</span>
+          <span class="text-[10px] text-espresso/60">Takeout • Drive-thru</span>
+        </div>
+        <div class="flex flex-col items-center text-center p-3 rounded-2xl bg-cream/80 border border-espresso/5">
+          <span class="text-xl mb-1.5" aria-hidden="true">☕</span>
+          <span class="text-xs font-semibold text-espresso">Coffee &amp; Desserts</span>
+          <span class="text-[10px] text-espresso/60">Freshly Crafted</span>
+        </div>
+        <div class="flex flex-col items-center text-center p-3 rounded-2xl bg-cream/80 border border-espresso/5">
+          <span class="text-xl mb-1.5" aria-hidden="true">👥</span>
+          <span class="text-xs font-semibold text-espresso">Groups &amp; Solo</span>
+          <span class="text-[10px] text-espresso/60">Cozy Ambience</span>
+        </div>
+        <div class="flex flex-col items-center text-center p-3 rounded-2xl bg-cream/80 border border-espresso/5">
+          <span class="text-xl mb-1.5" aria-hidden="true">💳</span>
+          <span class="text-xs font-semibold text-espresso">Cards &amp; NFC</span>
+          <span class="text-[10px] text-espresso/60">Fast Tap-to-Pay</span>
+        </div>
+        <div class="flex flex-col items-center text-center p-3 rounded-2xl bg-cream/80 border border-espresso/5">
+          <span class="text-xl mb-1.5" aria-hidden="true">🎉</span>
+          <span class="text-xs font-semibold text-espresso">Kid-Friendly</span>
+          <span class="text-[10px] text-espresso/60">Catering Available</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE MENU SECTION -->
+  <section id="menu" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-caramel">Curated Favorites</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Our Menu</h2>
+        <p class="text-sm text-espresso/70 mt-1.5 max-w-xl">
+          Tap any category below to filter dishes, or use the quick WhatsApp button to send a direct pickup/delivery order straight to the counter.
+        </p>
+      </div>
+      <div class="text-xs bg-amber-100/80 border border-amber-300/70 text-amber-950 px-3.5 py-2 rounded-xl max-w-xs">
+        <strong>Demo Note:</strong> Prices shown are sample placeholders the owner can update in 1 click.
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8" role="tablist" aria-label="Menu categories">
+      <button type="button" data-category="all" class="menu-tab active shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-espresso text-cream shadow-sm transition-all">All</button>
+      <button type="button" data-category="coffee" class="menu-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-parchment text-espresso hover:bg-caramel/20 transition-all">Coffee &amp; Beverages</button>
+      <button type="button" data-category="snacks" class="menu-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-parchment text-espresso hover:bg-caramel/20 transition-all">Food &amp; Snacks</button>
+      <button type="button" data-category="pizza-pasta" class="menu-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-parchment text-espresso hover:bg-caramel/20 transition-all">Pizzas &amp; Pastas</button>
+      <button type="button" data-category="desserts" class="menu-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-parchment text-espresso hover:bg-caramel/20 transition-all">Desserts &amp; Healthy</button>
+    </div>
+
+    <!-- Dynamic Menu Grid (populated by JS) -->
+    <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+  </section>
+
+  <!-- CUSTOMER LOVE / GOOGLE REVIEWS STRIP -->
+  <section class="bg-espresso text-cream py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-caramelLight">Google Reviews • 4.7 / 5</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Loved by Rajpura</h2>
+        </div>
+        <a href="https://maps.app.goo.gl/PoHEbxUDDmR9yETA6" target="_blank" rel="noopener noreferrer"
+           class="text-xs sm:text-sm font-medium text-caramelLight hover:underline inline-flex items-center gap-1">
+          Read all 32 reviews on Google Maps →
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-roast border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-cream/85 leading-relaxed">
+              “Amazing ambience and super cozy vibe near Patel College Road. Their <span class="text-caramelLight font-medium">Cafe Frappe</span> and <span class="text-caramelLight font-medium">Classic Cappuccino</span> are easily among the best in Rajpura.”
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 text-xs text-cream/60">Verified Google Guest • Dine-in</div>
+        </div>
+
+        <div class="bg-roast border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-cream/85 leading-relaxed">
+              “Fresh wraps, creamy pasta, and super crispy spring rolls! Great place to hang out with friends with hassle-free parking right outside.”
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 text-xs text-cream/60">Verified Google Guest • Group Hangout</div>
+        </div>
+
+        <div class="bg-roast border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-cream/85 leading-relaxed">
+              “Clean aesthetic, polite staff, and consistent taste every time I visit solo for a quick coffee and dessert break.”
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 text-xs text-cream/60">Verified Google Guest • Solo Dining</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION & CONTACT FOOTER -->
+  <footer id="visit" class="bg-parchment border-t border-espresso/10 text-espresso">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-5 space-y-3">
+          <div class="font-serif text-2xl font-bold">The Aroma Espresso Bar</div>
+          <p class="text-sm text-espresso/75 leading-relaxed">
+            1/S1 / J2 ITI Chowk, Patel College road,<br />
+            Gobind Colony, Rajpura, Punjab 140401
+          </p>
+          <p class="text-sm text-espresso/75">
+            <strong>Hours:</strong> Mon – Sun: 11:00 AM – 11:00 PM
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-caramel">Connect &amp; Order</div>
+          <div class="flex flex-col gap-2.5 text-sm">
+            <a href="tel:+918699765092" class="inline-flex items-center gap-2 hover:text-caramel font-medium">
+              <span>📞</span> 086997 65092
+            </a>
+            <a href="https://wa.me/918699765092?text=Hi%20The%20Aroma%20Espresso%20Bar%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 hover:text-caramel font-medium">
+              <span>💬</span> Chat on WhatsApp
+            </a>
+            <a href="https://maps.app.goo.gl/PoHEbxUDDmR9yETA6" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 hover:text-caramel font-medium">
+              <span>📍</span> Open in Google Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <a href="https://maps.app.goo.gl/PoHEbxUDDmR9yETA6" target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center bg-espresso text-cream hover:bg-roast text-sm font-semibold px-5 py-3 rounded-full transition-colors">
+            Get Directions
+          </a>
+          <a href="https://wa.me/918699765092?text=Hi%20The%20Aroma%20Espresso%20Bar%2C%20I%20would%20like%20to%20order." target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center bg-caramel text-espresso hover:bg-caramelLight text-sm font-semibold px-5 py-3 rounded-full transition-colors">
+            Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-espresso/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-espresso/60">
+        <span>© 2026 The Aroma Espresso Bar Rajpura. Demo Menu &amp; Google Maps Showcase.</span>
+        <span>Built for fast mobile ordering &amp; direct customer walk-ins.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // =========================================================
+    // 1. Dynamic 3.5-Second Hero Food & Coffee Spotlight Carousel
+    // =========================================================
+    const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+    const dots = Array.from(document.querySelectorAll('.carousel-dot'));
+    const progressEl = document.getElementById('carouselProgress');
+    const carouselContainer = document.getElementById('heroCarousel');
+
+    let currentIndex = 0;
+    const INTERVAL_MS = 3500; // 3.5 seconds
+    let slideTimer = null;
+    let isPaused = false;
+
+    function resetProgressBar() {
+      progressEl.classList.remove('progress-fill', 'paused');
+      // Trigger reflow so CSS animation restarts cleanly
+      void progressEl.offsetWidth;
+      progressEl.classList.add('progress-fill');
+      if (isPaused) progressEl.classList.add('paused');
+    }
+
+    function showSlide(nextIdx) {
+      if (nextIdx === currentIndex) return;
+      const prevSlide = slides[currentIndex];
+      const nextSlide = slides[nextIdx];
+
+      prevSlide.classList.remove('active');
+      prevSlide.classList.add('exiting');
+      setTimeout(() => prevSlide.classList.remove('exiting'), 750);
+
+      nextSlide.classList.add('active');
+
+      dots.forEach((dot, i) => {
+        if (i === nextIdx) {
+          dot.classList.remove('w-2', 'bg-white/35');
+          dot.classList.add('w-6', 'bg-caramel');
+        } else {
+          dot.classList.remove('w-6', 'bg-caramel');
+          dot.classList.add('w-2', 'bg-white/35');
+        }
+      });
+
+      currentIndex = nextIdx;
+      resetProgressBar();
+    }
+
+    function startCarousel() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        if (!isPaused) {
+          showSlide((currentIndex + 1) % slides.length);
+        }
+      }, INTERVAL_MS);
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.dataset.index);
+        showSlide(idx);
+        startCarousel();
+      });
+    });
+
+    carouselContainer.addEventListener('mouseenter', () => {
+      isPaused = true;
+      progressEl.classList.add('paused');
+    });
+
+    carouselContainer.addEventListener('mouseleave', () => {
+      isPaused = false;
+      progressEl.classList.remove('paused');
+    });
+
+    startCarousel();
+
+    // =========================================================
+    // 2. Interactive Menu Data & Category Filter
+    // =========================================================
+    const MENU_ITEMS = [
+      // Coffee & Beverages
+      { name: 'Signature Cafe Frappe', category: 'coffee', price: '₹169', tag: 'Bestseller', desc: 'Rich espresso blended icy-smooth with milk and roasted caramel finish.' },
+      { name: 'Classic Cappuccino', category: 'coffee', price: '₹129', tag: 'Freshly Brewed', desc: 'Bold double espresso topped with velvety micro-foam.' },
+      { name: 'Espresso Shot', category: 'coffee', price: '₹99', tag: 'Strong', desc: 'Pure, aromatic single-origin coffee extraction.' },
+      { name: 'Iced Latte', category: 'coffee', price: '₹149', tag: 'Chilled', desc: 'Chilled milk poured smoothly over freshly pulled espresso.' },
+      { name: 'Rich Hot Chocolate', category: 'coffee', price: '₹159', tag: 'Cozy Pick', desc: 'Thick, velvety cocoa topped with light cream.' },
+
+      // Food & Snacks
+      { name: 'Loaded Veg Wrap', category: 'snacks', price: '₹149', tag: '100% Veg', desc: 'Grilled tortilla stuffed with crisp veggies, paneer & house sauce.' },
+      { name: 'Crispy Spring Rolls', category: 'snacks', price: '₹139', tag: 'Fan Favorite', desc: 'Golden-fried rolls served hot with tangy dipping sauce.' },
+      { name: 'Classic Fries & Bites', category: 'snacks', price: '₹119', tag: 'Quick Bite', desc: 'Seasoned golden fries paired with creamy mayo dip.' },
+      { name: 'Café Small Plates', category: 'snacks', price: '₹179', tag: 'Shareable', desc: 'Chef-curated savory platter ideal for groups.' },
+
+      // Pizzas & Pastas
+      { name: 'Farmhouse Veg Pizza', category: 'pizza-pasta', price: '₹249', tag: 'Stone-Baked', desc: 'Loaded with bell peppers, olives, sweet corn & molten mozzarella.' },
+      { name: 'Creamy Alfredo Pasta', category: 'pizza-pasta', price: '₹229', tag: 'House Special', desc: 'Silky white sauce pasta tossed with herbs and garlic bread.' },
+      { name: 'Tangy Arrabbiata Pasta', category: 'pizza-pasta', price: '₹219', tag: 'Spicy Herb', desc: 'Slow-simmered tomato basil sauce with chili flakes & veggies.' },
+
+      // Desserts & Healthy
+      { name: 'House Dessert Special', category: 'desserts', price: '₹169', tag: 'Sweet Treat', desc: 'Ask our barista for today’s warm brownie or pastry pairing.' },
+      { name: 'Healthy Option Bowl', category: 'desserts', price: '₹189', tag: 'Light & Fresh', desc: 'Wholesome, fresh ingredients prepared to order.' },
+    ];
+
+    const WHATSAPP_NUMBER = '918699765092';
+    const menuGrid = document.getElementById('menuGrid');
+    const menuTabs = Array.from(document.querySelectorAll('.menu-tab'));
+
+    function renderMenu(filter = 'all') {
+      const filtered = filter === 'all'
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter((item) => item.category === filter);
+
+      menuGrid.innerHTML = filtered.map((item) => {
+        const waText = encodeURIComponent(`Hi The Aroma Espresso Bar, I would like to order: ${item.name} (${item.price} demo menu)`);
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+        return `
+          <div class="menu-card-animate bg-white/90 hover:bg-white rounded-2xl p-5 border border-espresso/10 hover:border-caramel/50 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-sm border border-emerald-600 flex items-center justify-center shrink-0" title="100% Vegetarian">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  </span>
+                  <h3 class="font-serif font-bold text-lg text-espresso leading-snug">${item.name}</h3>
+                </div>
+                <span class="font-semibold text-sm text-caramel shrink-0">${item.price}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-espresso/70 leading-relaxed">${item.desc}</p>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-espresso/5">
+              <span class="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-parchment text-espresso/80">
+                ${item.tag}
+              </span>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 text-xs font-semibold text-espresso hover:text-caramel transition-colors">
+                <span>Quick Order</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    menuTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        menuTabs.forEach((t) => {
+          t.classList.remove('active', 'bg-espresso', 'text-cream', 'shadow-sm');
+          t.classList.add('bg-parchment', 'text-espresso');
+        });
+        tab.classList.add('active', 'bg-espresso', 'text-cream', 'shadow-sm');
+        tab.classList.remove('bg-parchment', 'text-espresso');
+        renderMenu(tab.dataset.category);
+      });
+    });
+
+    // Initial menu load
+    renderMenu('all');
+  </script>
+</body>
+</html>
