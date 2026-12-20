@@ -1,1 +1,342 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Aroma Espresso Bar | Rajpura</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#1C1410',
+            roast: '#2A1F1A',
+            cream: '#F7F3EE',
+            parchment: '#EFE8DF',
+            caramel: '#C98A4B',
+            caramelLight: '#DFAA72',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth custom transitions for the 3.5s food & coffee spotlight carousel */
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateX(28px) scale(0.98);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .carousel-slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+      z-index: 10;
+    }
+    .carousel-slide.exiting {
+      opacity: 0;
+      transform: translateX(-28px) scale(0.98);
+      z-index: 5;
+    }
+
+    /* Progress bar animation synchronized to 3.5s slide interval */
+    @keyframes slideProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .progress-fill {
+      animation: slideProgress 3.5s linear forwards;
+    }
+    .progress-fill.paused {
+      animation-play-state: paused;
+    }
+
+    /* Subtle floating steam / shimmer effect */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: gentleFloat 4.2s ease-in-out infinite;
+    }
+
+    /* Menu card fade-in on filter change */
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .menu-card-animate {
+      animation: cardPop 0.35s ease-out forwards;
+    }
+
+    /* Custom scrollbar hide for horizontal filter pills on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-caramel/25 selection:text-espresso overflow-x-hidden">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-50 bg-espresso/95 backdrop-blur-md border-b border-white/10 text-cream">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <!-- Brand Mark -->
+      <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-full bg-caramel/20 border border-caramel/50 flex items-center justify-center text-caramel group-hover:bg-caramel group-hover:text-espresso transition-colors">
+          <!-- Minimal Coffee Cup SVG -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h1a4 4 0 110 8h-1M3 8h14v7a4 4 0 01-4 4H7a4 4 0 01-4-4V8z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 4s0 1.5 1 2M11 3s0 1.5 1 2M15 4s0 1.5 1 2" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-serif font-semibold text-base sm:text-lg tracking-wide text-cream">The Aroma</div>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-caramelLight">Espresso Bar • Rajpura</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cream/80">
+        <a href="#home" class="hover:text-caramelLight transition-colors">Home</a>
+        <a href="#menu" class="hover:text-caramelLight transition-colors">Menu</a>
+        <a href="#vibe" class="hover:text-caramelLight transition-colors">Vibe &amp; Info</a>
+        <a href="#visit" class="hover:text-caramelLight transition-colors">Visit Us</a>
+      </nav>
+
+      <!-- Primary CTA -->
+      <div class="flex items-center gap-2">
+        <a href="https://wa.me/918699765092?text=Hi%20The%20Aroma%20Espresso%20Bar%2C%20I%20would%20like%20to%20place%20an%20order%20or%20book%20a%20table."
+           target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 bg-caramel hover:bg-caramelLight text-espresso font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-lg shadow-black/25 transition-all active:scale-95 whitespace-nowrap">
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          <span>Order on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Quick Jump Sub-bar -->
+    <div class="md:hidden flex items-center justify-around border-t border-white/10 py-2 text-xs font-medium text-cream/80 bg-roast/90">
+      <a href="#home" class="px-2 py-1 hover:text-caramelLight">Home</a>
+      <a href="#menu" class="px-2 py-1 hover:text-caramelLight">Menu</a>
+      <a href="#vibe" class="px-2 py-1 hover:text-caramelLight">Vibe &amp; Info</a>
+      <a href="#visit" class="px-2 py-1 hover:text-caramelLight">Visit Us</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION: Dynamic 3.5-Second Food & Coffee Spotlight Carousel -->
+  <section id="home" class="relative bg-espresso text-cream overflow-hidden">
+    <!-- Subtle warm radial ambient glow -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-caramel/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-caramel/10 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+        <!-- Left Column: Brand Copy & Quick Actions -->
+        <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3.5 py-1.5 text-xs font-medium text-caramelLight">
+            <span class="flex text-amber-400">★★★★★</span>
+            <span>4.7/5 on Google</span>
+            <span class="text-white/40">•</span>
+            <span class="text-cream/80">32 Reviews</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
+            Crafted Coffee.<br />
+            <span class="text-caramel italic font-medium">Warm Rajpura Vibes.</span>
+          </h1>
+
+          <p class="text-cream/75 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Your neighborhood espresso bar near ITI Chowk &amp; Patel College Road. Sip signature cold frappes, velvety cappuccinos, and freshly made pizzas, pastas, wraps &amp; crispy spring rolls.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#menu" class="inline-flex items-center justify-center gap-2 bg-cream text-espresso hover:bg-parchment font-semibold text-sm px-6 py-3 rounded-full transition-all shadow-md active:scale-95">
+              <span>Explore Menu</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+            <a href="https://maps.app.goo.gl/PoHEbxUDDmR9yETA6" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-cream font-medium text-sm px-5 py-3 rounded-full transition-all">
+              <svg class="w-4 h-4 text-caramelLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span>Get Directions</span>
+            </a>
+          </div>
+
+          <div class="flex items-center justify-center lg:justify-start gap-4 text-xs text-cream/60 pt-2">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Open Daily: 11:00 AM – 11:00 PM
+            </span>
+            <span>•</span>
+            <span>Dine-in • Takeout • Delivery</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Dynamic 3.5s Food & Coffee Spotlight Carousel -->
+        <div class="lg:col-span-6">
+          <div id="heroCarousel"
+               class="relative w-full h-[380px] sm:h-[420px] rounded-3xl overflow-hidden border border-white/15 bg-roast shadow-2xl shadow-black/50"
+               aria-roledescription="carousel"
+               aria-label="Signature food and coffee spotlight">
+
+            <!-- Slide 1: Signature Cafe Frappe -->
+            <div class="carousel-slide active flex flex-col justify-between p-6 sm:p-8 bg-gradient-to-br from-[#3A271D] via-[#261913] to-[#17100C]">
+              <div class="flex items-center justify-between gap-2 z-10">
+                <span class="inline-flex items-center gap-1.5 bg-caramel text-espresso text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                  House Favorite
+                </span>
+                <span class="text-xs font-medium text-cream/70 bg-black/30 px-2.5 py-1 rounded-full">01 / 04</span>
+              </div>
+
+              <!-- Crisp Stylized SVG Visual -->
+              <div class="relative flex items-center justify-center my-auto">
+                <div class="absolute w-44 h-44 rounded-full bg-caramel/20 blur-2xl"></div>
+                <svg class="w-40 h-40 sm:w-48 sm:h-48 float-slow drop-shadow-2xl" viewBox="0 0 200 200" fill="none">
+                  <!-- Straw -->
+                  <path d="M112 22L104 72" stroke="#DFAA72" stroke-width="6" stroke-linecap="round"/>
+                  <!-- Whipped Cream Dome -->
+                  <path d="M62 76C62 54 138 54 138 76H62Z" fill="#F7F3EE"/>
+                  <path d="M74 62C78 48 122 48 126 62" stroke="#E2D5C5" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Caramel Drizzle -->
+                  <path d="M74 72C82 64 90 74 100 66C110 58 118 72 128 67" stroke="#C98A4B" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Tall Frappe Glass -->
+                  <path d="M66 78H134L122 172H78L66 78Z" fill="url(#frappeGrad)" stroke="#F7F3EE" stroke-width="3" stroke-linejoin="round"/>
+                  <!-- Coffee Swirl -->
+                  <path d="M75 112C90 100 110 124 125 110" stroke="#F7F3EE" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M80 140C94 132 108 148 120 138" stroke="#1C1410" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
+                  <!-- Ice Cubes -->
+                  <rect x="82" y="88" width="14" height="14" rx="3" transform="rotate(14 82 88)" fill="#F7F3EE" fill-opacity="0.35"/>
+                  <rect x="108" y="92" width="13" height="13" rx="3" transform="rotate(-12 108 92)" fill="#F7F3EE" fill-opacity="0.3"/>
+                  <defs>
+                    <linearGradient id="frappeGrad" x1="100" y1="78" x2="100" y2="172" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#B97A42"/>
+                      <stop offset="0.55" stop-color="#7B4B2A"/>
+                      <stop offset="1" stop-color="#3E2314"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              <div class="space-y-1.5 z-10">
+                <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-caramelLight">
+                  <span>Cold Coffee</span><span>•</span><span>100% Veg</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cream">Signature Cafe Frappe</h2>
+                <p class="text-xs sm:text-sm text-cream/75">Rich espresso blended ice-cold with velvety milk &amp; roasted caramel notes.</p>
+              </div>
+            </div>
+
+            <!-- Slide 2: Classic Cappuccino -->
+            <div class="carousel-slide flex flex-col justify-between p-6 sm:p-8 bg-gradient-to-br from-[#2F1E16] via-[#211611] to-[#130D0A]">
+              <div class="flex items-center justify-between gap-2 z-10">
+                <span class="inline-flex items-center gap-1.5 bg-emerald-500/90 text-espresso text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                  Freshly Brewed
+                </span>
+                <span class="text-xs font-medium text-cream/70 bg-black/30 px-2.5 py-1 rounded-full">02 / 04</span>
+              </div>
+
+              <div class="relative flex items-center justify-center my-auto">
+                <div class="absolute w-44 h-44 rounded-full bg-amber-500/15 blur-2xl"></div>
+                <svg class="w-40 h-40 sm:w-48 sm:h-48 float-slow drop-shadow-2xl" viewBox="0 0 200 200" fill="none">
+                  <!-- Steam lines -->
+                  <path d="M78 58C74 44 86 40 82 28" stroke="#DFAA72" stroke-opacity="0.7" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M100 54C96 40 108 34 104 22" stroke="#F7F3EE" stroke-opacity="0.6" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M122 58C118 44 130 40 126 28" stroke="#DFAA72" stroke-opacity="0.7" stroke-width="3.5" stroke-linecap="round"/>
+                  <!-- Cup Handle -->
+                  <path d="M140 86C158 86 162 114 140 120" stroke="#F7F3EE" stroke-width="6" stroke-linecap="round"/>
+                  <!-- Cup Body -->
+                  <path d="M52 78H148L138 140C135 154 123 162 100 162C77 162 65 154 62 140L52 78Z" fill="#F7F3EE"/>
+                  <!-- Coffee Foam Rim -->
+                  <ellipse cx="100" cy="78" rx="48" ry="12" fill="#8D552E"/>
+                  <!-- Latte Art Heart -->
+                  <path d="M100 84C92 78 88 73 94 71C97 70 100 74 100 74C100 74 103 70 106 71C112 73 108 78 100 84Z" fill="#F7F3EE"/>
+                  <!-- Saucer -->
+                  <ellipse cx="100" cy="166" rx="64" ry="11" fill="#DFAA72" fill-opacity="0.35"/>
+                  <ellipse cx="100" cy="164" rx="56" ry="8" fill="#E8DED2"/>
+                </svg>
+              </div>
+
+              <div class="space-y-1.5 z-10">
+                <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-caramelLight">
+                  <span>Espresso Bar</span><span>•</span><span>Hot &amp; Smooth</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cream">Classic Cappuccino</h2>
+                <p class="text-xs sm:text-sm text-cream/75">Velvety steamed milk layered over a bold, aromatic double espresso shot.</p>
+              </div>
+            </div>
+
+            <!-- Slide 3: Creamy Pasta & Spring Rolls -->
+            <div class="carousel-slide flex flex-col justify-between p-6 sm:p-8 bg-gradient-to-br from-[#342318] via-[#241812] to-[#150E0A]">
+              <div class="flex items-center justify-between gap-2 z-10">
+                <span class="inline-flex items-center gap-1.5 bg-caramel text-espresso text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                  100% Veg
+                </span>
+                <span class="text-xs font-medium text-cream/70 bg-black/30 px-2.5 py-1 rounded-full">03 / 04</span>
+              </div>
+
+              <div class="relative flex items-center justify-center my-auto">
+                <div class="absolute w-44 h-44 rounded-full bg-amber-400/15 blur-2xl"></div>
+                <svg class="w-44 h-40 sm:w-52 sm:h-44 float-slow drop-shadow-2xl" viewBox="0 0 220 180" fill="none">
+                  <!-- Pasta Bowl -->
+                  <ellipse cx="95" cy="116" rx="68" ry="28" fill="#F7F3EE"/>
+                  <path d="M27 116C27 148 58 164 95 164C132 164 163 148 163 116" fill="#E6DACB"/>
+                  <ellipse cx="95" cy="114" rx="56" ry="20" fill="#F3D299"/>
+                  <!-- Pasta Swirls -->
+                  <path d="M56 112C70 96 92 126 110 106C124 92 136 118 142 112" stroke="#D19242" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M62 120C80 108 100 132 128 118" stroke="#FBF6EE" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Herb specks -->
+                  <circle cx="84" cy="108" r="2.5" fill="#2E7D32"/>
+                  <circle cx="108" cy="112" r="2.5" fill="#2E7D32"/>
+                  <circle cx="96" cy="122" r="2.5" fill="#C62828"/>
+                  <!-- Crispy Spring Rolls -->
+                  <g transform="rotate(-18 165 86)">
+                    <rect x="138" y="68" width="58" height="20" rx="10" fill="#D2893B" stroke="#F7D59C" stroke-width="2"/>
+                  </g>
+                  <g transform="rotate(8 170 102)">
+                    <rect x="142" y="92" width="56" height="20" rx="10" fill="#BC722A" stroke="#F7D59C" stroke-width="2"/>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="space-y-1.5 z-10">
+                <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-caramelLight">
+                  <span>Savory Favorites</span><span>•</span><span>Freshly Made</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cream">Creamy Pasta &amp; Spring Rolls</h2>
+                <p class="text-xs sm:text-sm text-cream/75">Rich herb-infused Alfredo pasta paired with golden, crispy veggie spring rolls.</p>
+              </div>
+            </div>
+
+            <!-- Slide 4: Artisanal Pizzas & Wraps -->
+            <div class="carousel-slide flex flex-col justify-between p-6 sm:p-8 bg-gradient-to-br from-[#3D2619] via-[#261812] to-[#140D09]">
+              <div class="flex items-center justify-between gap-2 z-10">
+                <span class="inline-flex items-center gap-1.5 bg-caramelLight text-espresso text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                  Best for Sharing
+                </span>
+                <span class="text-xs font-medium text-cream/70 bg-black/30 px-2.5 py-1 rounded-full">04 / 04</span>
+              </div>
+
+    
