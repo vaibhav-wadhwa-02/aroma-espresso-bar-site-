@@ -85,6 +85,15 @@
       animation: cardPop 0.35s ease-out forwards;
     }
 
+    /* Ken Burns subtle zoom for hero & real food photos */
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.07); }
+    }
+    .carousel-slide.active .hero-photo {
+      animation: kenBurnsSlow 3.6s ease-out forwards;
+    }
+
     /* Custom scrollbar hide for horizontal filter pills on mobile */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -114,6 +123,7 @@
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cream/80">
         <a href="#home" class="hover:text-caramelLight transition-colors">Home</a>
         <a href="#menu" class="hover:text-caramelLight transition-colors">Menu</a>
+        <a href="#guest-photos" class="hover:text-caramelLight transition-colors">Real Food Gallery</a>
         <a href="#vibe" class="hover:text-caramelLight transition-colors">Vibe &amp; Info</a>
         <a href="#visit" class="hover:text-caramelLight transition-colors">Visit Us</a>
       </nav>
@@ -135,8 +145,9 @@
     <div class="md:hidden flex items-center justify-around border-t border-white/10 py-2 text-xs font-medium text-cream/80 bg-roast/90">
       <a href="#home" class="px-2 py-1 hover:text-caramelLight">Home</a>
       <a href="#menu" class="px-2 py-1 hover:text-caramelLight">Menu</a>
-      <a href="#vibe" class="px-2 py-1 hover:text-caramelLight">Vibe &amp; Info</a>
-      <a href="#visit" class="px-2 py-1 hover:text-caramelLight">Visit Us</a>
+      <a href="#guest-photos" class="px-2 py-1 hover:text-caramelLight">Real Food</a>
+      <a href="#vibe" class="px-2 py-1 hover:text-caramelLight">Vibe</a>
+      <a href="#visit" class="px-2 py-1 hover:text-caramelLight">Visit</a>
     </div>
   </header>
 
@@ -197,173 +208,103 @@
         <!-- Right Column: Dynamic 3.5s Food & Coffee Spotlight Carousel -->
         <div class="lg:col-span-6">
           <div id="heroCarousel"
-               class="relative w-full h-[380px] sm:h-[420px] rounded-3xl overflow-hidden border border-white/15 bg-roast shadow-2xl shadow-black/50"
+               class="relative w-full h-[390px] sm:h-[430px] rounded-3xl overflow-hidden border border-white/15 bg-roast shadow-2xl shadow-black/50"
                aria-roledescription="carousel"
                aria-label="Signature food and coffee spotlight">
 
             <!-- Slide 1: Signature Cafe Frappe -->
-            <div class="carousel-slide active flex flex-col justify-between p-6 sm:p-8 bg-gradient-to-br from-[#3A271D] via-[#261913] to-[#17100C]">
+            <div class="carousel-slide active flex flex-col justify-between p-6 sm:p-8">
+              <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=80"
+                   onerror="this.src='https://placehold.co/900x600/2A1F1A/DFAA72?text=Signature+Cafe+Frappe'"
+                   alt="Signature Cafe Frappe"
+                   class="hero-photo absolute inset-0 w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/55 to-espresso/30"></div>
+
               <div class="flex items-center justify-between gap-2 z-10">
-                <span class="inline-flex items-center gap-1.5 bg-caramel text-espresso text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                <span class="inline-flex items-center gap-1.5 bg-caramel text-espresso text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
                   House Favorite
                 </span>
-                <span class="text-xs font-medium text-cream/70 bg-black/30 px-2.5 py-1 rounded-full">01 / 04</span>
+                <span class="text-xs font-medium text-cream bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full">01 / 04</span>
               </div>
 
-              <!-- Crisp Stylized SVG Visual -->
-              <div class="relative flex items-center justify-center my-auto">
-                <div class="absolute w-44 h-44 rounded-full bg-caramel/20 blur-2xl"></div>
-                <svg class="w-40 h-40 sm:w-48 sm:h-48 float-slow drop-shadow-2xl" viewBox="0 0 200 200" fill="none">
-                  <!-- Straw -->
-                  <path d="M112 22L104 72" stroke="#DFAA72" stroke-width="6" stroke-linecap="round"/>
-                  <!-- Whipped Cream Dome -->
-                  <path d="M62 76C62 54 138 54 138 76H62Z" fill="#F7F3EE"/>
-                  <path d="M74 62C78 48 122 48 126 62" stroke="#E2D5C5" stroke-width="4" stroke-linecap="round"/>
-                  <!-- Caramel Drizzle -->
-                  <path d="M74 72C82 64 90 74 100 66C110 58 118 72 128 67" stroke="#C98A4B" stroke-width="4" stroke-linecap="round"/>
-                  <!-- Tall Frappe Glass -->
-                  <path d="M66 78H134L122 172H78L66 78Z" fill="url(#frappeGrad)" stroke="#F7F3EE" stroke-width="3" stroke-linejoin="round"/>
-                  <!-- Coffee Swirl -->
-                  <path d="M75 112C90 100 110 124 125 110" stroke="#F7F3EE" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M80 140C94 132 108 148 120 138" stroke="#1C1410" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
-                  <!-- Ice Cubes -->
-                  <rect x="82" y="88" width="14" height="14" rx="3" transform="rotate(14 82 88)" fill="#F7F3EE" fill-opacity="0.35"/>
-                  <rect x="108" y="92" width="13" height="13" rx="3" transform="rotate(-12 108 92)" fill="#F7F3EE" fill-opacity="0.3"/>
-                  <defs>
-                    <linearGradient id="frappeGrad" x1="100" y1="78" x2="100" y2="172" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#B97A42"/>
-                      <stop offset="0.55" stop-color="#7B4B2A"/>
-                      <stop offset="1" stop-color="#3E2314"/>
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
-
-              <div class="space-y-1.5 z-10">
+              <div class="space-y-1.5 z-10 pb-6">
                 <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-caramelLight">
                   <span>Cold Coffee</span><span>•</span><span>100% Veg</span>
                 </div>
                 <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cream">Signature Cafe Frappe</h2>
-                <p class="text-xs sm:text-sm text-cream/75">Rich espresso blended ice-cold with velvety milk &amp; roasted caramel notes.</p>
+                <p class="text-xs sm:text-sm text-cream/85">Rich espresso blended ice-cold with velvety milk &amp; roasted caramel notes.</p>
               </div>
             </div>
 
-            <!-- Slide 2: Classic Cappuccino -->
-            <div class="carousel-slide flex flex-col justify-between p-6 sm:p-8 bg-gradient-to-br from-[#2F1E16] via-[#211611] to-[#130D0A]">
+            <!-- Slide 2: Classic Cappuccino & Latte Art -->
+            <div class="carousel-slide flex flex-col justify-between p-6 sm:p-8">
+              <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=900&q=80"
+                   onerror="this.src='https://placehold.co/900x600/2A1F1A/DFAA72?text=Classic+Cappuccino'"
+                   alt="Classic Cappuccino with Latte Art"
+                   class="hero-photo absolute inset-0 w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/55 to-espresso/30"></div>
+
               <div class="flex items-center justify-between gap-2 z-10">
-                <span class="inline-flex items-center gap-1.5 bg-emerald-500/90 text-espresso text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                <span class="inline-flex items-center gap-1.5 bg-emerald-400 text-espresso text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
                   Freshly Brewed
                 </span>
-                <span class="text-xs font-medium text-cream/70 bg-black/30 px-2.5 py-1 rounded-full">02 / 04</span>
+                <span class="text-xs font-medium text-cream bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full">02 / 04</span>
               </div>
 
-              <div class="relative flex items-center justify-center my-auto">
-                <div class="absolute w-44 h-44 rounded-full bg-amber-500/15 blur-2xl"></div>
-                <svg class="w-40 h-40 sm:w-48 sm:h-48 float-slow drop-shadow-2xl" viewBox="0 0 200 200" fill="none">
-                  <!-- Steam lines -->
-                  <path d="M78 58C74 44 86 40 82 28" stroke="#DFAA72" stroke-opacity="0.7" stroke-width="3.5" stroke-linecap="round"/>
-                  <path d="M100 54C96 40 108 34 104 22" stroke="#F7F3EE" stroke-opacity="0.6" stroke-width="3.5" stroke-linecap="round"/>
-                  <path d="M122 58C118 44 130 40 126 28" stroke="#DFAA72" stroke-opacity="0.7" stroke-width="3.5" stroke-linecap="round"/>
-                  <!-- Cup Handle -->
-                  <path d="M140 86C158 86 162 114 140 120" stroke="#F7F3EE" stroke-width="6" stroke-linecap="round"/>
-                  <!-- Cup Body -->
-                  <path d="M52 78H148L138 140C135 154 123 162 100 162C77 162 65 154 62 140L52 78Z" fill="#F7F3EE"/>
-                  <!-- Coffee Foam Rim -->
-                  <ellipse cx="100" cy="78" rx="48" ry="12" fill="#8D552E"/>
-                  <!-- Latte Art Heart -->
-                  <path d="M100 84C92 78 88 73 94 71C97 70 100 74 100 74C100 74 103 70 106 71C112 73 108 78 100 84Z" fill="#F7F3EE"/>
-                  <!-- Saucer -->
-                  <ellipse cx="100" cy="166" rx="64" ry="11" fill="#DFAA72" fill-opacity="0.35"/>
-                  <ellipse cx="100" cy="164" rx="56" ry="8" fill="#E8DED2"/>
-                </svg>
-              </div>
-
-              <div class="space-y-1.5 z-10">
+              <div class="space-y-1.5 z-10 pb-6">
                 <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-caramelLight">
                   <span>Espresso Bar</span><span>•</span><span>Hot &amp; Smooth</span>
                 </div>
                 <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cream">Classic Cappuccino</h2>
-                <p class="text-xs sm:text-sm text-cream/75">Velvety steamed milk layered over a bold, aromatic double espresso shot.</p>
+                <p class="text-xs sm:text-sm text-cream/85">Velvety steamed milk layered over a bold, aromatic double espresso shot.</p>
               </div>
             </div>
 
-            <!-- Slide 3: Creamy Pasta & Spring Rolls -->
-            <div class="carousel-slide flex flex-col justify-between p-6 sm:p-8 bg-gradient-to-br from-[#342318] via-[#241812] to-[#150E0A]">
+            <!-- Slide 3: Gourmet Burgers & Grilled Sandwiches -->
+            <div class="carousel-slide flex flex-col justify-between p-6 sm:p-8">
+              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80"
+                   onerror="this.src='https://placehold.co/900x600/2A1F1A/DFAA72?text=Gourmet+Cafe+Burgers'"
+                   alt="Gourmet Cafe Burger"
+                   class="hero-photo absolute inset-0 w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/55 to-espresso/30"></div>
+
               <div class="flex items-center justify-between gap-2 z-10">
-                <span class="inline-flex items-center gap-1.5 bg-caramel text-espresso text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                  100% Veg
+                <span class="inline-flex items-center gap-1.5 bg-caramel text-espresso text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                  Most Ordered
                 </span>
-                <span class="text-xs font-medium text-cream/70 bg-black/30 px-2.5 py-1 rounded-full">03 / 04</span>
+                <span class="text-xs font-medium text-cream bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full">03 / 04</span>
               </div>
 
-              <div class="relative flex items-center justify-center my-auto">
-                <div class="absolute w-44 h-44 rounded-full bg-amber-400/15 blur-2xl"></div>
-                <svg class="w-44 h-40 sm:w-52 sm:h-44 float-slow drop-shadow-2xl" viewBox="0 0 220 180" fill="none">
-                  <!-- Pasta Bowl -->
-                  <ellipse cx="95" cy="116" rx="68" ry="28" fill="#F7F3EE"/>
-                  <path d="M27 116C27 148 58 164 95 164C132 164 163 148 163 116" fill="#E6DACB"/>
-                  <ellipse cx="95" cy="114" rx="56" ry="20" fill="#F3D299"/>
-                  <!-- Pasta Swirls -->
-                  <path d="M56 112C70 96 92 126 110 106C124 92 136 118 142 112" stroke="#D19242" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M62 120C80 108 100 132 128 118" stroke="#FBF6EE" stroke-width="4" stroke-linecap="round"/>
-                  <!-- Herb specks -->
-                  <circle cx="84" cy="108" r="2.5" fill="#2E7D32"/>
-                  <circle cx="108" cy="112" r="2.5" fill="#2E7D32"/>
-                  <circle cx="96" cy="122" r="2.5" fill="#C62828"/>
-                  <!-- Crispy Spring Rolls -->
-                  <g transform="rotate(-18 165 86)">
-                    <rect x="138" y="68" width="58" height="20" rx="10" fill="#D2893B" stroke="#F7D59C" stroke-width="2"/>
-                  </g>
-                  <g transform="rotate(8 170 102)">
-                    <rect x="142" y="92" width="56" height="20" rx="10" fill="#BC722A" stroke="#F7D59C" stroke-width="2"/>
-                  </g>
-                </svg>
-              </div>
-
-              <div class="space-y-1.5 z-10">
+              <div class="space-y-1.5 z-10 pb-6">
                 <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-caramelLight">
-                  <span>Savory Favorites</span><span>•</span><span>Freshly Made</span>
+                  <span>Burgers &amp; Sandwiches</span><span>•</span><span>Freshly Grilled</span>
                 </div>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cream">Creamy Pasta &amp; Spring Rolls</h2>
-                <p class="text-xs sm:text-sm text-cream/75">Rich herb-infused Alfredo pasta paired with golden, crispy veggie spring rolls.</p>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cream">Loaded Cafe Burgers &amp; Clubs</h2>
+                <p class="text-xs sm:text-sm text-cream/85">Toasted brioche buns, crisp lettuce, melted cheese &amp; house signature sauces.</p>
               </div>
             </div>
 
-            <!-- Slide 4: Artisanal Pizzas & Wraps -->
-            <div class="carousel-slide flex flex-col justify-between p-6 sm:p-8 bg-gradient-to-br from-[#3D2619] via-[#261812] to-[#140D09]">
+            <!-- Slide 4: Stone-Baked Pizzas & Creamy Pasta -->
+            <div class="carousel-slide flex flex-col justify-between p-6 sm:p-8">
+              <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80"
+                   onerror="this.src='https://placehold.co/900x600/2A1F1A/DFAA72?text=Stone-Baked+Pizzas'"
+                   alt="Stone-Baked Farmhouse Pizza"
+                   class="hero-photo absolute inset-0 w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/55 to-espresso/30"></div>
+
               <div class="flex items-center justify-between gap-2 z-10">
-                <span class="inline-flex items-center gap-1.5 bg-caramelLight text-espresso text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                <span class="inline-flex items-center gap-1.5 bg-caramelLight text-espresso text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
                   Best for Sharing
                 </span>
-                <span class="text-xs font-medium text-cream/70 bg-black/30 px-2.5 py-1 rounded-full">04 / 04</span>
+                <span class="text-xs font-medium text-cream bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full">04 / 04</span>
               </div>
 
-              <div class="relative flex items-center justify-center my-auto">
-                <div class="absolute w-44 h-44 rounded-full bg-orange-400/15 blur-2xl"></div>
-                <svg class="w-40 h-40 sm:w-48 sm:h-48 float-slow drop-shadow-2xl" viewBox="0 0 200 200" fill="none">
-                  <!-- Pizza Slice -->
-                  <path d="M100 28L164 148C124 166 76 166 36 148L100 28Z" fill="#E8A949"/>
-                  <!-- Crust -->
-                  <path d="M36 148C76 166 124 166 164 148L158 164C120 180 80 180 42 164L36 148Z" fill="#B86E2E"/>
-                  <!-- Melted Cheese Layer -->
-                  <path d="M100 42L152 138C118 152 82 152 48 138L100 42Z" fill="#F8D27A"/>
-                  <!-- Toppings -->
-                  <circle cx="94" cy="96" r="8" fill="#C9412D"/>
-                  <circle cx="118" cy="116" r="7" fill="#C9412D"/>
-                  <circle cx="76" cy="126" r="7" fill="#C9412D"/>
-                  <circle cx="102" cy="132" r="5" fill="#2E7D32"/>
-                  <circle cx="106" cy="78" r="4" fill="#2E7D32"/>
-                  <circle cx="84" cy="114" r="3.5" fill="#3A271D"/>
-                  <circle cx="128" cy="130" r="3.5" fill="#3A271D"/>
-                </svg>
-              </div>
-
-              <div class="space-y-1.5 z-10">
+              <div class="space-y-1.5 z-10 pb-6">
                 <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-caramelLight">
                   <span>Stone-Baked</span><span>•</span><span>Loaded Bites</span>
                 </div>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cream">Artisanal Pizzas &amp; Wraps</h2>
-                <p class="text-xs sm:text-sm text-cream/75">Cheesy farmhouse pizzas and fresh grilled wraps built for hangout sessions.</p>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cream">Artisanal Pizzas &amp; Pasta</h2>
+                <p class="text-xs sm:text-sm text-cream/85">Cheesy farmhouse pizzas, creamy pastas &amp; healthy bowls built for hangouts.</p>
               </div>
             </div>
 
@@ -429,28 +370,52 @@
   <section id="menu" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
       <div>
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-caramel">Curated Favorites</span>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-caramel">Curated Favorites • Real Food Previews</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Our Menu</h2>
         <p class="text-sm text-espresso/70 mt-1.5 max-w-xl">
-          Tap any category below to filter dishes, or use the quick WhatsApp button to send a direct pickup/delivery order straight to the counter.
+          Tap any dish photo to inspect how the food looks up close, filter by category, or send a one-tap WhatsApp order straight to the counter.
         </p>
       </div>
-      <div class="text-xs bg-amber-100/80 border border-amber-300/70 text-amber-950 px-3.5 py-2 rounded-xl max-w-xs">
-        <strong>Demo Note:</strong> Prices shown are sample placeholders the owner can update in 1 click.
+      <div class="text-xs bg-amber-100/90 border border-amber-300/80 text-amber-950 px-3.5 py-2.5 rounded-xl max-w-xs">
+        <strong>Owner Photo Swap Ready:</strong> Sample prices &amp; café dish previews shown—exact Google Maps / phone food photos swap in via 1 config list.
       </div>
     </div>
 
     <!-- Filter Tabs -->
     <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8" role="tablist" aria-label="Menu categories">
-      <button type="button" data-category="all" class="menu-tab active shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-espresso text-cream shadow-sm transition-all">All</button>
-      <button type="button" data-category="coffee" class="menu-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-parchment text-espresso hover:bg-caramel/20 transition-all">Coffee &amp; Beverages</button>
-      <button type="button" data-category="snacks" class="menu-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-parchment text-espresso hover:bg-caramel/20 transition-all">Food &amp; Snacks</button>
-      <button type="button" data-category="pizza-pasta" class="menu-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-parchment text-espresso hover:bg-caramel/20 transition-all">Pizzas &amp; Pastas</button>
-      <button type="button" data-category="desserts" class="menu-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-parchment text-espresso hover:bg-caramel/20 transition-all">Desserts &amp; Healthy</button>
+      <button type="button" data-category="all" class="menu-tab active shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-espresso text-cream shadow-sm transition-all">All Items</button>
+      <button type="button" data-category="hot-coffee" class="menu-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-parchment text-espresso hover:bg-caramel/20 transition-all">Espresso &amp; Hot Coffee</button>
+      <button type="button" data-category="cold-drinks" class="menu-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-parchment text-espresso hover:bg-caramel/20 transition-all">Cold Frappes &amp; Shakes</button>
+      <button type="button" data-category="burgers-sandwiches" class="menu-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-parchment text-espresso hover:bg-caramel/20 transition-all">Burgers &amp; Sandwiches</button>
+      <button type="button" data-category="salads-wraps" class="menu-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-parchment text-espresso hover:bg-caramel/20 transition-all">Healthy Salads &amp; Wraps</button>
+      <button type="button" data-category="pizza-pasta" class="menu-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-parchment text-espresso hover:bg-caramel/20 transition-all">Pasta &amp; Pizzas</button>
+      <button type="button" data-category="desserts" class="menu-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-parchment text-espresso hover:bg-caramel/20 transition-all">Desserts</button>
     </div>
 
     <!-- Dynamic Menu Grid (populated by JS) -->
-    <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+    <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+  </section>
+
+  <!-- GUEST SNAPS & REAL DISH PREVIEW GALLERY -->
+  <section id="guest-photos" class="bg-parchment/85 border-y border-espresso/10 py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-caramel">Table &amp; Customer Uploads</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Guest Snaps &amp; Real Dish Preview</h2>
+          <p class="text-sm text-espresso/70 mt-1.5 max-w-2xl">
+            Curious how the portions, plating, and coffee foam look before visiting? Tap any snapshot below to inspect full-size dish previews.
+          </p>
+        </div>
+        <a href="https://maps.app.goo.gl/PoHEbxUDDmR9yETA6" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-espresso bg-white hover:bg-cream border border-espresso/15 px-4 py-2.5 rounded-full shadow-sm transition-all shrink-0">
+          <span>📸 View Google Maps Photo Stream</span>
+        </a>
+      </div>
+
+      <!-- Guest Snaps Grid (populated by JS) -->
+      <div id="guestGalleryGrid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5"></div>
+    </div>
   </section>
 
   <!-- CUSTOMER LOVE / GOOGLE REVIEWS STRIP -->
@@ -552,6 +517,46 @@
     </div>
   </footer>
 
+  <!-- FULL-SCREEN REAL FOOD / GUEST SNAP LIGHTBOX MODAL -->
+  <div id="photoLightbox"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/90 backdrop-blur-md p-4 sm:p-6"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="lightboxTitle">
+    <div class="relative w-full max-w-2xl bg-roast border border-white/15 rounded-3xl overflow-hidden shadow-2xl text-cream">
+      <!-- Close button -->
+      <button type="button" id="closeLightbox"
+              aria-label="Close food preview"
+              class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-black/60 hover:bg-caramel hover:text-espresso text-cream flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Image container -->
+      <div class="relative aspect-[16/11] w-full bg-espresso">
+        <img id="lightboxImg" src="" alt="" class="w-full h-full object-cover" />
+        <span id="lightboxBadge" class="absolute bottom-3 left-4 bg-black/65 backdrop-blur-sm text-caramelLight text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full"></span>
+      </div>
+
+      <!-- Details & Direct Order CTA -->
+      <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2.5">
+            <h3 id="lightboxTitle" class="font-serif text-xl sm:text-2xl font-bold text-cream"></h3>
+            <span id="lightboxPrice" class="text-sm font-bold text-caramelLight"></span>
+          </div>
+          <p id="lightboxCaption" class="text-xs sm:text-sm text-cream/75 leading-relaxed"></p>
+        </div>
+
+        <a id="lightboxOrderBtn" href="#" target="_blank" rel="noopener noreferrer"
+           class="shrink-0 inline-flex items-center justify-center gap-2 bg-caramel hover:bg-caramelLight text-espresso font-semibold text-xs sm:text-sm px-5 py-3 rounded-full transition-colors">
+          <span>Order This on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Interactive JavaScript -->
   <script>
     // =========================================================
@@ -630,75 +635,396 @@
     startCarousel();
 
     // =========================================================
-    // 2. Interactive Menu Data & Category Filter
+    // 2. OWNER PHOTO SWAP READY CONFIG: Menu Items & Real Food Photos
+    //    Replace any `image` URL below with the cafe owner's exact
+    //    Google Maps or phone photo URL to update instantly!
     // =========================================================
+    const WHATSAPP_NUMBER = '918699765092';
+
     const MENU_ITEMS = [
-      // Coffee & Beverages
-      { name: 'Signature Cafe Frappe', category: 'coffee', price: '₹169', tag: 'Bestseller', desc: 'Rich espresso blended icy-smooth with milk and roasted caramel finish.' },
-      { name: 'Classic Cappuccino', category: 'coffee', price: '₹129', tag: 'Freshly Brewed', desc: 'Bold double espresso topped with velvety micro-foam.' },
-      { name: 'Espresso Shot', category: 'coffee', price: '₹99', tag: 'Strong', desc: 'Pure, aromatic single-origin coffee extraction.' },
-      { name: 'Iced Latte', category: 'coffee', price: '₹149', tag: 'Chilled', desc: 'Chilled milk poured smoothly over freshly pulled espresso.' },
-      { name: 'Rich Hot Chocolate', category: 'coffee', price: '₹159', tag: 'Cozy Pick', desc: 'Thick, velvety cocoa topped with light cream.' },
+      // Espresso & Hot Coffee
+      {
+        name: 'Signature Cappuccino & Latte Art',
+        category: 'hot-coffee',
+        diet: 'veg',
+        price: '₹129',
+        tag: 'Barista Favorite',
+        desc: 'Bold double espresso layered with velvety micro-foam and hand-poured latte art.',
+        image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80',
+        snapLabel: 'Table Preview • Freshly Brewed Cappuccino'
+      },
+      {
+        name: 'Double Espresso Shot',
+        category: 'hot-coffee',
+        diet: 'veg',
+        price: '₹99',
+        tag: 'Pure Roast',
+        desc: 'Rich crema, aromatic roasted beans pulled fresh to order.',
+        image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80',
+        snapLabel: 'Table Preview • House Espresso Shot'
+      },
+      {
+        name: 'Belgian Hot Chocolate',
+        category: 'hot-coffee',
+        diet: 'veg',
+        price: '₹159',
+        tag: 'Cozy Pick',
+        desc: 'Thick, velvety melted cocoa steamed with creamy milk.',
+        image: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=700&q=80',
+        snapLabel: 'Table Preview • Belgian Hot Chocolate'
+      },
 
-      // Food & Snacks
-      { name: 'Loaded Veg Wrap', category: 'snacks', price: '₹149', tag: '100% Veg', desc: 'Grilled tortilla stuffed with crisp veggies, paneer & house sauce.' },
-      { name: 'Crispy Spring Rolls', category: 'snacks', price: '₹139', tag: 'Fan Favorite', desc: 'Golden-fried rolls served hot with tangy dipping sauce.' },
-      { name: 'Classic Fries & Bites', category: 'snacks', price: '₹119', tag: 'Quick Bite', desc: 'Seasoned golden fries paired with creamy mayo dip.' },
-      { name: 'Café Small Plates', category: 'snacks', price: '₹179', tag: 'Shareable', desc: 'Chef-curated savory platter ideal for groups.' },
+      // Cold Frappes & Shakes
+      {
+        name: 'Iced Cafe Frappe',
+        category: 'cold-drinks',
+        diet: 'veg',
+        price: '₹169',
+        tag: 'Bestseller',
+        desc: 'Signature cold-blended espresso topped with whipped cream & caramel drizzle.',
+        image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80',
+        snapLabel: 'Guest Snap • Iced Cafe Frappe'
+      },
+      {
+        name: 'Iced Hazelnut Latte',
+        category: 'cold-drinks',
+        diet: 'veg',
+        price: '₹159',
+        tag: 'Chilled',
+        desc: 'Chilled milk & roasted hazelnut syrup over double espresso on ice.',
+        image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80',
+        snapLabel: 'Guest Snap • Iced Hazelnut Frappe'
+      },
+      {
+        name: 'Oreo & Brownie Thick Shake',
+        category: 'cold-drinks',
+        diet: 'veg',
+        price: '₹179',
+        tag: 'Crowd Pleaser',
+        desc: 'Creamy chocolate shake blended with crunchy cookie & fudge chunks.',
+        image: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=700&q=80',
+        snapLabel: 'Table Preview • Chocolate Thick Shake'
+      },
 
-      // Pizzas & Pastas
-      { name: 'Farmhouse Veg Pizza', category: 'pizza-pasta', price: '₹249', tag: 'Stone-Baked', desc: 'Loaded with bell peppers, olives, sweet corn & molten mozzarella.' },
-      { name: 'Creamy Alfredo Pasta', category: 'pizza-pasta', price: '₹229', tag: 'House Special', desc: 'Silky white sauce pasta tossed with herbs and garlic bread.' },
-      { name: 'Tangy Arrabbiata Pasta', category: 'pizza-pasta', price: '₹219', tag: 'Spicy Herb', desc: 'Slow-simmered tomato basil sauce with chili flakes & veggies.' },
+      // Burgers & Sandwiches
+      {
+        name: 'Loaded Gourmet Cafe Burger',
+        category: 'burgers-sandwiches',
+        diet: 'veg',
+        price: '₹169',
+        tag: 'Most Ordered',
+        desc: 'Crispy herb patty, melted cheddar, caramelized onions & house burger sauce on toasted brioche.',
+        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80',
+        snapLabel: 'Guest Snap • Loaded Cafe Burger'
+      },
+      {
+        name: 'Triple-Decker Grilled Club Sandwich',
+        category: 'burgers-sandwiches',
+        diet: 'veg',
+        price: '₹159',
+        tag: 'Grilled Crisp',
+        desc: 'Golden-toasted multigrain bread layered with paneer tikka, veggies, cheese & fries.',
+        image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80',
+        snapLabel: 'Guest Snap • Grilled Club Sandwich'
+      },
+      {
+        name: 'Smoky Chicken Peri-Peri Burger',
+        category: 'burgers-sandwiches',
+        diet: 'non-veg',
+        price: '₹199',
+        tag: 'Spicy Grill',
+        desc: 'Juicy flame-grilled peri-peri chicken fillet, jalapenos, lettuce & garlic aioli.',
+        image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80',
+        snapLabel: 'Table Preview • Smoky Chicken Burger'
+      },
 
-      // Desserts & Healthy
-      { name: 'House Dessert Special', category: 'desserts', price: '₹169', tag: 'Sweet Treat', desc: 'Ask our barista for today’s warm brownie or pastry pairing.' },
-      { name: 'Healthy Option Bowl', category: 'desserts', price: '₹189', tag: 'Light & Fresh', desc: 'Wholesome, fresh ingredients prepared to order.' },
+      // Healthy Salads & Wraps
+      {
+        name: 'Fresh Healthy Garden & Paneer Salad',
+        category: 'salads-wraps',
+        diet: 'healthy',
+        price: '₹179',
+        tag: 'Healthy Choice',
+        desc: 'Crisp greens, cherry tomatoes, cucumber, olives, roasted seeds & lemon-herb dressing.',
+        image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80',
+        snapLabel: 'Guest Snap • Fresh Healthy Salad Bowl'
+      },
+      {
+        name: 'Grilled Chicken Caesar Salad',
+        category: 'salads-wraps',
+        diet: 'non-veg',
+        price: '₹209',
+        tag: 'High Protein',
+        desc: 'Herb-grilled chicken strips, romaine lettuce, parmesan shavings & creamy Caesar dressing.',
+        image: 'https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=700&q=80',
+        snapLabel: 'Table Preview • Grilled Chicken Salad'
+      },
+      {
+        name: 'Chipotle Paneer & Veggie Wrap',
+        category: 'salads-wraps',
+        diet: 'veg',
+        price: '₹149',
+        tag: 'Quick Bite',
+        desc: 'Warm tortilla packed with grilled cottage cheese, crunchy peppers & smoky chipotle dip.',
+        image: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80',
+        snapLabel: 'Table Preview • Grilled Veggie Wrap'
+      },
+
+      // Pasta & Pizzas
+      {
+        name: 'Wood-Fired Farmhouse Veg Pizza',
+        category: 'pizza-pasta',
+        diet: 'veg',
+        price: '₹249',
+        tag: 'Stone-Baked',
+        desc: 'Hand-stretched crust topped with bell peppers, sweet corn, olives & bubbling mozzarella.',
+        image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80',
+        snapLabel: 'Guest Snap • Wood-Fired Veg Pizza'
+      },
+      {
+        name: 'Creamy Alfredo Penne Pasta',
+        category: 'pizza-pasta',
+        diet: 'veg',
+        price: '₹229',
+        tag: 'House Special',
+        desc: 'Rich parmesan cream sauce tossed with herbs, veggies & toasted garlic bread.',
+        image: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=700&q=80',
+        snapLabel: 'Table Preview • Creamy Alfredo Pasta'
+      },
+
+      // Desserts
+      {
+        name: 'Warm Chocolate Brownie & Ice Cream',
+        category: 'desserts',
+        diet: 'veg',
+        price: '₹169',
+        tag: 'Sweet Treat',
+        desc: 'Fudgy dark chocolate walnut brownie served warm with a scoop of vanilla bean ice cream.',
+        image: 'https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=700&q=80',
+        snapLabel: 'Table Preview • Warm Brownie Sundae'
+      },
     ];
 
-    const WHATSAPP_NUMBER = '918699765092';
+    // Dedicated "Guest Snaps & Real Dish Preview" Gallery Items
+    const GUEST_PHOTOS = [
+      {
+        caption: 'Guest Snap • Cappuccino & Latte Art',
+        dishName: 'Signature Cappuccino & Latte Art',
+        price: '₹129',
+        note: 'Dense micro-foam and rich aroma—served hot at the table.',
+        image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        caption: 'Guest Snap • Loaded Cafe Burger',
+        dishName: 'Loaded Gourmet Cafe Burger',
+        price: '₹169',
+        note: 'Generous portion size with toasted bun and house dipping sauce.',
+        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        caption: 'Guest Snap • Fresh Healthy Salad Bowl',
+        dishName: 'Fresh Healthy Garden & Paneer Salad',
+        price: '₹179',
+        note: 'Crisp farm veggies, seeds & zesty dressing—great light meal.',
+        image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        caption: 'Guest Snap • Grilled Club Sandwich',
+        dishName: 'Triple-Decker Grilled Club Sandwich',
+        price: '₹159',
+        note: 'Crispy golden grill marks and hearty multi-layer filling.',
+        image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        caption: 'Guest Snap • Iced Hazelnut Frappe',
+        dishName: 'Iced Hazelnut Latte',
+        price: '₹159',
+        note: 'Refreshing cold espresso swirl—popular afternoon study & hangout drink.',
+        image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        caption: 'Guest Snap • Wood-Fired Veg Pizza',
+        dishName: 'Wood-Fired Farmhouse Veg Pizza',
+        price: '₹249',
+        note: 'Melted cheese pull with fresh bell peppers, olives & sweet corn.',
+        image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80'
+      },
+    ];
+
     const menuGrid = document.getElementById('menuGrid');
     const menuTabs = Array.from(document.querySelectorAll('.menu-tab'));
+    const guestGalleryGrid = document.getElementById('guestGalleryGrid');
+
+    // Lightbox elements
+    const lightbox = document.getElementById('photoLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxBadge = document.getElementById('lightboxBadge');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxPrice = document.getElementById('lightboxPrice');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxOrderBtn = document.getElementById('lightboxOrderBtn');
+    const closeLightboxBtn = document.getElementById('closeLightbox');
+
+    function openPhotoLightbox({ image, badge, title, price, caption }) {
+      lightboxImg.src = image;
+      lightboxImg.alt = title;
+      lightboxImg.onerror = () => {
+        lightboxImg.src = `https://placehold.co/800x550/2A1F1A/DFAA72?text=${encodeURIComponent(title)}`;
+      };
+      lightboxBadge.textContent = badge;
+      lightboxTitle.textContent = title;
+      lightboxPrice.textContent = price || '';
+      lightboxCaption.textContent = caption;
+
+      const waText = encodeURIComponent(`Hi The Aroma Espresso Bar, I saw "${title}" on your menu preview and would like to order!`);
+      lightboxOrderBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePhotoLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeLightboxBtn.addEventListener('click', closePhotoLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closePhotoLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+        closePhotoLightbox();
+      }
+    });
+
+    function getDietBadge(diet) {
+      if (diet === 'non-veg') {
+        return `
+          <span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200" title="Non-Vegetarian">
+            <span class="w-2 h-2 rounded-full bg-rose-600"></span> Non-Veg
+          </span>`;
+      }
+      if (diet === 'healthy') {
+        return `
+          <span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200" title="Healthy & Veg">
+            <span class="w-2 h-2 rounded-full bg-teal-600"></span> Healthy • Veg
+          </span>`;
+      }
+      return `
+        <span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200" title="100% Vegetarian">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span> Pure Veg
+        </span>`;
+    }
 
     function renderMenu(filter = 'all') {
       const filtered = filter === 'all'
         ? MENU_ITEMS
         : MENU_ITEMS.filter((item) => item.category === filter);
 
-      menuGrid.innerHTML = filtered.map((item) => {
+      menuGrid.innerHTML = filtered.map((item, idx) => {
         const waText = encodeURIComponent(`Hi The Aroma Espresso Bar, I would like to order: ${item.name} (${item.price} demo menu)`);
         const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
 
         return `
-          <div class="menu-card-animate bg-white/90 hover:bg-white rounded-2xl p-5 border border-espresso/10 hover:border-caramel/50 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4">
-            <div class="space-y-2">
-              <div class="flex items-start justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="w-3 h-3 rounded-sm border border-emerald-600 flex items-center justify-center shrink-0" title="100% Vegetarian">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                  </span>
-                  <h3 class="font-serif font-bold text-lg text-espresso leading-snug">${item.name}</h3>
-                </div>
-                <span class="font-semibold text-sm text-caramel shrink-0">${item.price}</span>
-              </div>
-              <p class="text-xs sm:text-sm text-espresso/70 leading-relaxed">${item.desc}</p>
-            </div>
-
-            <div class="flex items-center justify-between pt-3 border-t border-espresso/5">
-              <span class="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-parchment text-espresso/80">
+          <article class="menu-card-animate group bg-white rounded-2xl overflow-hidden border border-espresso/10 hover:border-caramel/60 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+            <!-- Real Food Photo Thumbnail (Click to Zoom / Inspect) -->
+            <button type="button"
+                    data-menu-idx="${MENU_ITEMS.indexOf(item)}"
+                    class="menu-photo-trigger relative aspect-[16/10] w-full overflow-hidden bg-parchment text-left focus:outline-none">
+              <img src="${item.image}"
+                   alt="${item.name}"
+                   loading="lazy"
+                   onerror="this.src='https://placehold.co/700x440/EFE8DF/1C1410?text=${encodeURIComponent(item.name)}'"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-espresso/85 text-caramelLight backdrop-blur-sm">
                 ${item.tag}
               </span>
-              <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1 text-xs font-semibold text-espresso hover:text-caramel transition-colors">
-                <span>Quick Order</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                </svg>
-              </a>
+              <span class="absolute bottom-2.5 right-3 inline-flex items-center gap-1 text-[11px] font-medium text-white bg-black/55 backdrop-blur-sm px-2.5 py-1 rounded-full group-hover:bg-caramel group-hover:text-espresso transition-colors">
+                🔍 See Real Dish
+              </span>
+            </button>
+
+            <!-- Card Content -->
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  ${getDietBadge(item.diet)}
+                  <span class="font-bold text-base text-caramel">${item.price}</span>
+                </div>
+                <h3 class="font-serif font-bold text-lg text-espresso leading-snug">${item.name}</h3>
+                <p class="text-xs sm:text-sm text-espresso/70 leading-relaxed">${item.desc}</p>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-espresso/10">
+                <button type="button"
+                        data-menu-idx="${MENU_ITEMS.indexOf(item)}"
+                        class="menu-photo-trigger text-xs font-medium text-espresso/65 hover:text-espresso underline underline-offset-2">
+                  Inspect Photo
+                </button>
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1 text-xs font-semibold bg-espresso hover:bg-caramel text-cream hover:text-espresso px-3.5 py-1.5 rounded-full transition-colors">
+                  <span>Order on WhatsApp</span>
+                </a>
+              </div>
             </div>
-          </div>
+          </article>
         `;
       }).join('');
+
+      // Attach lightbox triggers to menu photos
+      document.querySelectorAll('.menu-photo-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = MENU_ITEMS[Number(btn.dataset.menuIdx)];
+          if (!item) return;
+          openPhotoLightbox({
+            image: item.image,
+            badge: item.snapLabel || 'Real Dish Preview',
+            title: item.name,
+            price: item.price,
+            caption: item.desc
+          });
+        });
+      });
+    }
+
+    function renderGuestGallery() {
+      guestGalleryGrid.innerHTML = GUEST_PHOTOS.map((snap, idx) => `
+        <button type="button"
+                data-snap-idx="${idx}"
+                class="guest-snap-btn group relative aspect-[4/3] rounded-2xl overflow-hidden bg-roast border border-espresso/10 shadow-sm hover:shadow-xl transition-all text-left focus:outline-none">
+          <img src="${snap.image}"
+               alt="${snap.caption}"
+               loading="lazy"
+               onerror="this.src='https://placehold.co/800x600/2A1F1A/DFAA72?text=${encodeURIComponent(snap.dishName)}'"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/25 to-transparent"></div>
+          <div class="absolute top-2.5 right-2.5 bg-black/55 backdrop-blur-sm text-cream text-[10px] font-medium px-2.5 py-1 rounded-full">
+            Tap to Zoom
+          </div>
+          <div class="absolute bottom-3 left-3 right-3">
+            <div class="text-[11px] sm:text-xs font-semibold text-caramelLight leading-tight">${snap.caption}</div>
+            <div class="text-[10px] sm:text-xs text-cream/80 mt-0.5 line-clamp-1">${snap.note}</div>
+          </div>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.guest-snap-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const snap = GUEST_PHOTOS[Number(btn.dataset.snapIdx)];
+          if (!snap) return;
+          openPhotoLightbox({
+            image: snap.image,
+            badge: snap.caption,
+            title: snap.dishName,
+            price: snap.price,
+            caption: snap.note
+          });
+        });
+      });
     }
 
     menuTabs.forEach((tab) => {
@@ -713,8 +1039,9 @@
       });
     });
 
-    // Initial menu load
+    // Initial render
     renderMenu('all');
+    renderGuestGallery();
   </script>
 </body>
 </html>
